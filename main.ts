@@ -14,7 +14,9 @@ if (entry.trim().length === 0) {
 if (/[\n\r\v\f\u0085\u2028\u2029]/u.test(entry)) {
   throw new Error("Entry must be a single line without line-break characters.");
 }
-if (Array.from(entry).length > 180) {
+// Count Unicode code points rather than UTF-16 code units.
+const characterCount = Array.from(entry).length;
+if (characterCount > 180) {
   throw new Error("Entry must not exceed 180 Unicode code points.");
 }
 
